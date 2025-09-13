@@ -2,6 +2,11 @@
 
 A modern, feature-rich web application for reading, editing, and managing multiple markdown files with an intuitive interface and powerful export capabilities.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ec4e5ad2-ff64-4530-bb77-d60721614cb5" width="500">
+   <img src="https://github.com/user-attachments/assets/8602c946-c762-4d58-bc10-61800c705b9d" width="500">
+</p>
+
 ## Features
 
 ### Core Functionality
