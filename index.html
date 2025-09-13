@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div id="notification" class="notification hidden"></div>
+        <header>
+            <div class="header-left">
+                <div class="title-section">
+                    <h1>Markdown Reader</h1>
+                    <span class="version">v2.1.0</span>
+                </div>
+                <button id="dark-mode-toggle" class="mode-toggle">🌙</button>
+            </div>
+            <nav id="file-nav" class="hidden">
+                <button id="prev-btn" disabled>← Previous</button>
+                <span id="page-indicator">0 / 0</span>
+                <button id="next-btn" disabled>Next →</button>
+                <button id="back-to-upload" class="upload-nav-btn">📁 Upload More</button>
+            </nav>
+        </header>
+
+        <main>
+            <div id="upload-section">
+                <div class="upload-area">
+                    <input type="file" id="file-input" multiple accept=".md,.txt" style="display: none;">
+                    <div class="upload-placeholder" onclick="document.getElementById('file-input').click()">
+                        <div class="upload-icon">📁</div>
+                        <h2>Upload Markdown Files</h2>
+                        <p>Click here or drag and drop your markdown files</p>
+                        <p class="file-info">Supports multiple .md and .txt files</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-section" class="hidden">
+                <div class="file-list">
+                    <div class="file-list-header">
+                        <h3>Uploaded Files:</h3>
+                        <button id="clear-all-btn" class="clear-btn">Clear All</button>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="🔍 Search in files..." class="search-input">
+                    </div>
+                    <ul id="file-list"></ul>
+                </div>
+                <div class="content-display">
+                    <div class="file-header">
+                        <div class="file-info">
+                            <h2 id="current-file-name"></h2>
+                            <div class="file-stats">
+                                <span id="word-count">0 words</span> • 
+                                <span id="reading-time">0 min read</span> • 
+                                <span id="last-modified"></span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <div class="font-controls">
+                                <button id="font-decrease" class="font-btn" title="Decrease font size">A-</button>
+                                <span id="font-size-display" class="font-size-display">16px</span>
+                                <button id="font-increase" class="font-btn" title="Increase font size">A+</button>
+                                <button id="font-reset" class="font-btn" title="Reset font size">⟲</button>
+                            </div>
+                            <div class="export-dropdown">
+                                <button id="export-btn" class="action-btn">📥 Export ▼</button>
+                                <div class="dropdown-content hidden">
+                                    <button id="export-pdf">📄 PDF</button>
+                                    <button id="export-html">📋 HTML</button>
+                                    <button id="export-txt">📝 Text</button>
+                                    <button id="print-btn">🖨️ Print</button>
+                                </div>
+                            </div>
+                            <div class="content-search">
+                                <input type="text" id="content-search-input" placeholder="🔍 Search in content..." class="content-search-input">
+                                <div class="search-results" id="search-results"></div>
+                            </div>
+                            <button id="favorite-btn" class="action-btn">⭐</button>
+                            <button id="edit-btn" class="action-btn">✏️ Edit</button>
+                            <button id="save-btn" class="action-btn hidden">💾 Save</button>
+                            <button id="cancel-btn" class="action-btn hidden">❌ Cancel</button>
+                        </div>
+                    </div>
+                    <div id="markdown-content"></div>
+                    <textarea id="markdown-editor" class="hidden"></textarea>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
